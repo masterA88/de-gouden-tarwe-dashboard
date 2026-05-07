@@ -61,7 +61,7 @@ export default function RevenueChart() {
             maintainAspectRatio: false,
             plugins: {
               legend: { display: false },
-              tooltip: { callbacks: { label: (it) => `€${it.parsed.y.toFixed(0)}K` } },
+              tooltip: { callbacks: { label: (it) => `€${(it.parsed.y ?? 0).toFixed(0)}K` } },
             },
             scales: {
               x: { grid: { display: false }, ticks: { maxTicksLimit: 12, maxRotation: 0, font: { size: 8 } } },

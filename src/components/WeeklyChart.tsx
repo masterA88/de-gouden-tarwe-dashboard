@@ -42,7 +42,7 @@ export default function WeeklyChart() {
                 label: "Revenue",
                 data: revenues,
                 borderColor: PALETTE.GOLD,
-                backgroundColor: (ctx) => {
+                backgroundColor: (ctx: import("chart.js").ScriptableContext<"line">) => {
                   const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 200);
                   g.addColorStop(0, "rgba(200,150,62,0.25)");
                   g.addColorStop(1, "rgba(200,150,62,0.01)");

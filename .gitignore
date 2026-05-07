@@ -58,3 +58,4 @@ venv/
 .claude/
 .idea/
 .vscode/
+build.log
