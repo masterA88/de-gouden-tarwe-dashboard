@@ -266,3 +266,86 @@ select.f:hover { border-color: var(--goldD); }
 
 /* ── LOADING ───────────────────────────────────────────── */
 .skeleton { color: var(--t3); font-size: 10px; padding: 8px 0; }
+
+/* ============================================================================
+   RESPONSIVE — tablet (<= 1100px) collapses the right panel under the grid;
+   mobile (<= 760px) stacks every card vertically and lets the page scroll.
+   The desktop grid above is unchanged.
+   ============================================================================ */
+@media (max-width: 1100px) and (min-width: 761px) {
+  html, body { overflow-y: auto; height: auto; }
+  .dashboard {
+    grid-template-columns: 200px 1fr 1fr;
+    grid-template-rows: 80px repeat(7, minmax(220px, auto));
+    height: auto;
+  }
+  .kpi-strip {
+    grid-column: 2 / 4;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .right-panel {
+    grid-column: 1 / 4;
+    grid-row: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .right-panel > * { flex: 1 1 220px; min-height: 200px; }
+  .c-rev   { grid-column: 2; grid-row: 2; }
+  .c-dow   { grid-column: 3; grid-row: 2; }
+  .c-pay   { grid-column: 2; grid-row: 3; }
+  .c-top10 { grid-column: 3; grid-row: 3; }
+  .c-heat  { grid-column: 2 / 4; grid-row: 4; }
+  .c-loyal { grid-column: 2; grid-row: 5; }
+  .c-map   { grid-column: 3; grid-row: 5; }
+  .c-emp   { grid-column: 2; grid-row: 6; }
+  .c-inv   { grid-column: 3; grid-row: 6; }
+}
+
+@media (max-width: 760px) {
+  html, body { overflow-y: auto; height: auto; font-size: 13px; }
+
+  .topbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .clock { display: none; }
+  .filters { flex-wrap: wrap; }
+  .sep { display: none; }
+
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 8px;
+    gap: 8px;
+  }
+  /* clear all desktop grid placements — let cards flow vertically */
+  .kpi-strip, .left-panel, .right-panel,
+  .c-rev, .c-dow, .c-pay, .c-top10, .c-heat, .c-loyal,
+  .c-map, .c-emp, .c-inv {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .left-panel, .right-panel { gap: 8px; }
+  .left-panel > *, .right-panel > * { min-height: 200px; }
+
+  .card { min-height: 240px; }
+  .ch, .map-wrap { min-height: 200px; }
+
+  .kpi { padding: 10px 12px; }
+  .kpi-val { font-size: 17px; }
+  .kpi-lbl, .kpi-sub { font-size: 10px; }
+
+  /* Heatmap is wide — let it scroll horizontally rather than squish */
+  .scrollable.heat-scroll, .heat-grid {
+    overflow-x: auto;
+  }
+  .heat-grid { min-width: 420px; }
+}
